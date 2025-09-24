@@ -1,0 +1,92 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded shadow-sm"
+       style="background: linear-gradient(90deg, #0d6efd, #0dcaf0); color: white;">
+    <h2 class="fw-bold mb-3 mb-md-0 d-flex align-items-center">
+      <i class="bi bi-people-fill me-2"></i> Employee List
+    </h2>
+    <button class="btn btn-light d-flex align-items-center fw-semibold shadow-sm" routerLink="/AddEmployee">
+      <i class="bi bi-person-plus me-2"></i> Add Employee
+    </button>
+  </div>
+
+  <!-- Employee Table -->
+  <table class="table table-hover table-bordered shadow-lg rounded text-center align-middle w-100">
+
+    <thead style="background: linear-gradient(90deg, #0d6efd, #0dcaf0); color: white;">
+      <tr>
+        <th>EmpID</th>
+        <th>
+          Name
+          <button class="btn btn-sm btn-light ms-1" (click)="sort('name')">
+            <i [class]="getSortIcon('name')"></i>
+          </button>
+        </th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Salary</th>
+
+        <th>
+          Joining Date
+          <button class="btn btn-sm btn-light ms-1" (click)="sort('joiningDate')">
+            <i [class]="getSortIcon('joiningDate')"></i>
+          </button>
+        </th>
+        <th>
+          Resign Date
+          <button class="btn btn-sm btn-light ms-1" (click)="sort('resignationDate')">
+            <i [class]="getSortIcon('resignationDate')"></i>
+          </button>
+        </th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of displayedEmployees">
+        <td>{{ emp.empId }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.department?.deptName }}</td>
+        <td>{{ emp.designation }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.phone }}</td>
+        <td>{{ emp.address }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.joiningDate | date:'dd-MM-yyyy' }}</td>
+        <td>
+          {{ emp.resignationDate ? (emp.resignationDate | date:'dd-MM-yyyy') : 'Active' }}
+        </td>
+        <td>
+          <!-- Edit button: enabled only if employee is active -->
+          <button class="btn btn-outline-primary btn-sm me-2" 
+                  [routerLink]="['/EmployeeEdit', emp.empId]"
+                  [disabled]="emp.resignationDate">
+            <i class="bi bi-pencil-square"></i>
+          </button>
+
+          <!-- Delete button: enabled only if employee is active -->
+          <button class="btn btn-outline-danger btn-sm"
+                  (click)="deleteEmployee(emp.empId)"
+                  [disabled]="emp.resignationDate">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-end align-items-center my-3">
+    <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">
+      Previous
+    </button>
+    <span class="me-2">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next
+    </button>
+  </div>
+</div>

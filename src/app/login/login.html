@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-center align-items-center vh-100"
+  style="background: url('assets/Employee-Management-System.ng') no-repeat center center/cover;">
+  <div class="card shadow-lg p-4 rounded-4 border-0" style="max-width: 500px; width: 100%;"> <!-- Header -->
+    <div class="text-center mb-4"> <i class="bi bi-person-circle text-primary" style="font-size: 3rem;"></i>
+      <h2 class="fw-bold mt-2 text-primary">Login</h2>
+      <p class="text-muted">Welcome back! Please login to your account.</p>
+    </div> <!-- Form -->
+    <form (ngSubmit)="login()" #loginForm="ngForm"> <!-- Username -->
+      <div class="mb-3"> <label class="form-label fw-semibold">Username</label> <input type="text"
+          [(ngModel)]="user.username" name="username" class="form-control form-control-lg shadow-sm"
+          placeholder="Enter your username" required autofocus> </div> <!-- Password -->
+      <div class="mb-3 position-relative"> <label class="form-label fw-semibold">Password</label> <input
+          [type]="showPassword ? 'text' : 'password'" [(ngModel)]="user.password" name="password"
+          class="form-control form-control-lg shadow-sm" placeholder="Enter your password" required> <i
+          class="bi position-absolute top-50 end-0 translate-middle-y me-3 cursor-pointer" (click)="togglePassword()"
+          [ngClass]="{'bi-eye rotate-left': showPassword, 'bi-eye-slash': !showPassword}"></i> </div> <!-- Error -->
+      <div *ngIf="errorMessage" class="text-danger small mb-3 text-center"> {{ errorMessage }} </div>
+      <!-- Login Button --> <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm"
+        [disabled]="loginForm.invalid"> <i class="bi bi-door-open me-1"></i> Login </button>
+    </form> <!-- Footer -->
+    <div class="mt-4 text-center">
+  <p class="text-muted mb-1">
+    Not registered yet?
+    <a routerLink="/Register" class="text-primary fw-semibold">Register now</a>
+  </p>
+  <p class="text-muted mb-0">
+    Forgot your password?
+    <a href="#" class="text-primary fw-semibold">Reset here</a>
+  </p>
+</div>
+  </div>
+</div>

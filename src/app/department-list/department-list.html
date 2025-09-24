@@ -1,0 +1,46 @@
+<app-header></app-header>
+<div class="container mt-4">
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 p-3 rounded shadow-sm"
+    style="background: linear-gradient(90deg, #0d6efd, #0dcaf0); color: white;"> <!-- Title -->
+    <h2 class="fw-bold mb-3 mb-md-0 d-flex align-items-center"> <i class="bi bi-people-fill me-2"></i> Department List
+    </h2> <!-- Add Employee Button --> <button class="btn btn-light d-flex align-items-center fw-semibold shadow-sm"
+      routerLink="/DepartmentAdd"> <i class="bi bi-person-plus me-2"></i> Add Department</button>
+  </div>
+  <div class="card shadow-lg rounded">
+    <div class="card-body p-0">
+        <table class="table table-hover table-bordered shadow-lg rounded text-center align-middle">
+    <thead style="background: linear-gradient(90deg, #0d6efd, #0dcaf0); color: white;">
+          <tr>
+            <th>Dept ID</th>
+            <th>Dept Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of displayedDepartments">
+            <td>{{ d.deptId }}</td>
+            <td>{{ d.deptName }}</td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm me-2"
+                      [routerLink]="['/DepartmentEdit', d.deptId]" title="Edit Department">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-sm"
+                      (click)="deleteDepartment(d.deptId)" title="Delete Department">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-end align-items-center my-3">
+    <button class="btn btn-outline-secondary me-2" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+    <span class="me-2">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+</div>

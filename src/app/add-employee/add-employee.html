@@ -1,0 +1,146 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <!-- Card Wrapper -->
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h3 class="mb-0">
+        <i class="bi bi-person-plus-fill me-2"></i> Add New Employee
+      </h3>
+    </div>
+
+    <div class="card-body p-4">
+      <form (ngSubmit)="saveEmployee()" #empForm="ngForm" novalidate>
+        <div class="row g-3">
+          <!-- Name -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text"
+                   [(ngModel)]="newEmployee.name"
+                   name="name"
+                   class="form-control"
+                   placeholder="Enter full name"
+                   required minlength="3"
+                   #name="ngModel">
+            <div *ngIf="name.invalid && name.touched" class="text-danger small">
+              Name is required (min 3 characters).
+            </div>
+          </div>
+
+          <!-- Department -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Department</label>
+            <select [(ngModel)]="newEmployee.deptId"
+                    name="deptId"
+                    class="form-select"
+                    required
+                    #deptId="ngModel">
+              <option value="0" disabled>Select Department</option>
+              <option *ngFor="let d of departments" [value]="d.deptId">
+                {{ d.deptName }}
+              </option>
+            </select>
+            <div *ngIf="deptId.invalid && deptId.touched" class="text-danger small">
+              Department is required.
+            </div>
+          </div>
+
+          <!-- Designation -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Designation</label>
+            <input type="text"
+                   [(ngModel)]="newEmployee.designation"
+                   name="designation"
+                   class="form-control"
+                   placeholder="e.g. Software Engineer"
+                   required
+                   #designation="ngModel">
+            <div *ngIf="designation.invalid && designation.touched" class="text-danger small">
+              Designation is required.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Email</label>
+            <input type="email"
+                   [(ngModel)]="newEmployee.email"
+                   name="email"
+                   class="form-control"
+                   placeholder="Enter email"
+                   required email
+                   #email="ngModel">
+            <div *ngIf="email.invalid && email.touched" class="text-danger small">
+              Enter a valid email.
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Phone</label>
+            <input type="text"
+                   [(ngModel)]="newEmployee.phone"
+                   name="phone"
+                   class="form-control"
+                   placeholder="10-digit phone number"
+                   required pattern="[0-9]{10}"
+                   #phone="ngModel">
+            <div *ngIf="phone.invalid && phone.touched" class="text-danger small">
+              Phone must be 10 digits.
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Address</label>
+            <input type="text"
+                   [(ngModel)]="newEmployee.address"
+                   name="address"
+                   class="form-control"
+                   placeholder="Enter address"
+                   required
+                   #address="ngModel">
+            <div *ngIf="address.invalid && address.touched" class="text-danger small">
+              Address is required.
+            </div>
+          </div>
+           <div class="col-md-6">
+            <label class="form-label fw-semibold">Salary</label>
+            <input type="text"
+                   [(ngModel)]="newEmployee.salary"
+                   name="salary"
+                   class="form-control"
+                   placeholder="Enter the salary"
+                   #salary="ngModel">
+            <div *ngIf="salary.invalid && salary.touched" class="text-danger small">
+              Enter the Salary
+            </div>
+          </div>
+
+          <!-- Joining Date -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Joining Date</label>
+            <input type="date"
+                   [(ngModel)]="newEmployee.joiningDate"
+                   name="joiningDate"
+                   class="form-control"
+                   required
+                   [max]="today"
+                   #joiningDate="ngModel" />
+            <div *ngIf="joiningDate.invalid && joiningDate.touched" class="text-danger small">
+              Select a valid joining date.
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-flex justify-content-end mt-4">
+          <button type="submit"
+                  class="btn btn-success px-4 shadow-sm"
+                  [disabled]="empForm.invalid">
+            <i class="bi bi-save me-1"></i> Save Employee
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

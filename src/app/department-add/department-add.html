@@ -1,0 +1,45 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <!-- Card Wrapper -->
+ 
+  
+<div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h3 class="mb-0">
+        <i class="bi bi-diagram-3-fill me-2"></i> Add New Department
+      </h3>
+    </div>
+    <div class="card-body p-4">
+      <form (ngSubmit)="saveDepartment()" #depForm="ngForm" novalidate>
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <!-- Department Name -->
+            <label class="form-label fw-semibold">Department Name</label>
+            <input type="text"
+                   [(ngModel)]="department.deptName"
+                   name="deptName"
+                   class="form-control"
+                   placeholder="Enter department name"
+                   required
+                   minlength="2"
+                   #deptName="ngModel">
+
+            <!-- Validation Message -->
+            <div *ngIf="deptName.invalid && deptName.touched" class="text-danger small mt-1">
+              Department name is required (min 2 characters).
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-center mt-4">
+          <button class="btn btn-success px-4 shadow-sm"
+                  type="submit"
+                  [disabled]="depForm.invalid">
+            <i class="bi bi-save2-fill me-1"></i> Save Department
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

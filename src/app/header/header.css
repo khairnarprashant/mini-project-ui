@@ -1,0 +1,18 @@
+.nav-hover {
+    position: relative;
+  }
+
+  .nav-hover::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: #fff;
+    transition: width 0.3s;
+  }
+
+  .nav-hover:hover::after {
+    width: 100%;
+  }
